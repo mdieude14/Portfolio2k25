@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Politique de confidentialité — Assistant de recherche d’emploi et d’alternance</title>
+    <meta
+      name="description"
+      content="Quelles données l’assistant de recherche d’emploi et d’alternance traite, quels accès Google il utilise, et comment exercer ses droits."
+    />
+
+    <!--
+      ====================================================================
+       PAGE AUTONOME, ET C'EST VOLONTAIRE
+      ====================================================================
+
+      Aucun script, aucune feuille de style externe, aucune police distante.
+      Cette adresse est donnée au relecteur de Google : elle doit s'afficher
+      correctement même si le reste du site change, si une dépendance casse,
+      ou si le réseau du relecteur bloque un domaine tiers.
+
+      ELLE EST DANS `public/`, PAS À LA RACINE DU DÉPÔT. `netlify.toml` publie
+      `dist` ; Vite recopie `public/` dans `dist/` à la construction. Un
+      fichier posé à la racine ne serait JAMAIS servi — il existerait dans le
+      dépôt sans jamais répondre à une requête, et la vérification Google
+      échouerait sur une adresse introuvable.
+
+      Adresse publique :  https://<le-domaine>/politique-confidentialite.html
+
+      AUCUNE INFORMATION D'INFRASTRUCTURE N'EST ÉCRITE ICI : pas de nom de
+      serveur, pas d'adresse IP, pas de port, pas de nom d'hébergeur. Cette
+      page est indexée par les moteurs ; les robots qui balaient les ports la
+      liront aussi.
+
+      CETTE PAGE EST COMPLÈTE. Les deux valeurs qui attendaient une décision
+      sont renseignées :
+
+        - LE NOM DE L'APPLICATION, « Candidatures Martin Dieudé », qui doit
+          rester EXACTEMENT celui enregistré dans la console Google. S'il y est
+          renommé un jour, cette page doit suivre le même jour : un écart entre
+          les deux suffit à faire refuser la vérification.
+
+        - L'ADRESSE DE CONTACT, étiquetée et distincte de la boîte principale,
+          de sorte qu'elle puisse être filtrée ou abandonnée sans toucher au
+          reste du courrier. Dès la mise en ligne, elle est lisible par tous les
+          moissonneurs du web.
+
+      ⚠️ SI LA PORTÉE DRIVE EST RÉDUITE de l'accès complet à `drive.file`,
+      la ligne « Google Drive » du tableau des accès doit être corrigée : elle
+      décrit aujourd'hui un accès à l'ensemble du Drive, et une politique qui
+      annonce plus que ce que l'application demande est aussi fausse qu'une
+      politique qui en annonce moins.
+    -->
+
+    <style>
+      :root {
+        --fond: #f8fafc;
+        --carte: #ffffff;
+        --texte: #0f172a;
+        --texte-doux: #475569;
+        --texte-pale: #64748b;
+        --bord: #e2e8f0;
+        --accent: #2563eb;
+        --encadre: #eff6ff;
+        --encadre-bord: #bfdbfe;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fond: #0b1120;
+          --carte: #121a2b;
+          --texte: #e8edf6;
+          --texte-doux: #b3bed1;
+          --texte-pale: #8f9cb3;
+          --bord: #26324a;
+          --accent: #7aa7ff;
+          --encadre: #15223c;
+          --encadre-bord: #2d4374;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 2.5rem 1rem 4rem;
+        background: var(--fond);
+        color: var(--texte-doux);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+        background: var(--carte);
+        border: 1px solid var(--bord);
+        border-radius: 16px;
+        padding: 2rem 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        main {
+          padding: 2.5rem 3rem;
+        }
+      }
+
+      header {
+        border-bottom: 1px solid var(--bord);
+        padding-bottom: 1.5rem;
+      }
+
+      .surtitre {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 0.4rem 0 0;
+        font-size: 1.7rem;
+        line-height: 1.25;
+        color: var(--texte);
+      }
+
+      .date {
+        margin: 0.6rem 0 0;
+        font-size: 0.875rem;
+        color: var(--texte-pale);
+      }
+
+      h2 {
+        margin: 2.25rem 0 0.75rem;
+        font-size: 1.1rem;
+        color: var(--texte);
+      }
+
+      h2 .num {
+        color: var(--accent);
+      }
+
+      p,
+      li {
+        margin: 0.75rem 0;
+      }
+
+      ul {
+        padding-left: 1.25rem;
+      }
+
+      a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      strong {
+        color: var(--texte);
+      }
+
+      .encadre {
+        margin: 1.5rem 0 0;
+        padding: 1rem 1.25rem;
+        background: var(--encadre);
+        border: 1px solid var(--encadre-bord);
+        border-radius: 12px;
+      }
+
+      .encadre p {
+        margin: 0.4rem 0;
+        font-size: 0.95rem;
+      }
+
+      .encadre p:first-child {
+        margin-top: 0;
+      }
+
+      .encadre p:last-child {
+        margin-bottom: 0;
+      }
+
+      .a-remplir {
+        padding: 0.1rem 0.35rem;
+        border-radius: 5px;
+        background: #fef3c7;
+        color: #78350f;
+        font-weight: 700;
+        font-size: 0.9em;
+      }
+
+      table {
+        width: 100%;
+        margin: 1rem 0;
+        border-collapse: collapse;
+        font-size: 0.925rem;
+        border: 1px solid var(--bord);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: var(--fond);
+        color: var(--texte-pale);
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 0.7rem 0.9rem;
+        border-bottom: 1px solid var(--bord);
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      td:first-child {
+        font-weight: 600;
+        color: var(--texte);
+        white-space: nowrap;
+      }
+
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--bord);
+        font-size: 0.875rem;
+        color: var(--texte-pale);
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <p class="surtitre">Assistant de recherche d’emploi et d’alternance</p>
+        <h1>Politique de confidentialité</h1>
+        <p class="date">Dernière mise à jour : 1<sup>er</sup> décembre 2026</p>
+      </header>
+
+      <div class="encadre">
+        <p><strong>L’essentiel, en trois phrases.</strong></p>
+        <p>
+          Cet outil est un assistant personnel de recherche d’emploi et d’alternance. Il a
+          <strong>un seul utilisateur, son auteur</strong>, et il travaille sur
+          <strong>son propre compte Google</strong>.
+        </p>
+        <p>
+          Les accès Google qu’il demande servent uniquement à préparer et à envoyer des
+          candidatures et à en suivre les réponses. Ils ne servent à rien d’autre, et aucune donnée
+          n’est revendue, partagée ni utilisée pour entraîner un modèle.
+        </p>
+      </div>
+
+      <h2><span class="num">1.</span> Qui est responsable</h2>
+      <p>
+        Le responsable du traitement est <strong>Martin Dieudé</strong>, auteur et unique
+        utilisateur de l’application
+        <strong>Candidatures Martin Dieudé</strong>.
+      </p>
+      <p>
+        Pour toute question ou pour exercer vos droits, écrivez à
+        <!--
+          Le `+` est écrit `%2B` dans le href, et en clair dans le texte affiché.
+          Certains clients de messagerie anciens décodent un `+` d'URL en espace,
+          ce qui donnerait une adresse invalide au moment où quelqu'un veut
+          justement exercer ses droits.
+        --><a href="mailto:martin.dieude%2Bconfidentialite@gmail.com"
+          >martin.dieude+confidentialite@gmail.com</a
+        >.
+      </p>
+
+      <h2><span class="num">2.</span> Ce que fait l’application</h2>
+      <p>
+        Elle automatise une recherche d’emploi et d’alternance qui serait autrement faite à la main :
+      </p>
+      <ul>
+        <li>repérer des offres et préparer un texte de candidature adapté à chacune ;</li>
+        <li>reprendre le curriculum vitæ et les lettres déjà rédigés pour les joindre ;</li>
+        <li>envoyer les candidatures depuis la boîte de son auteur ;</li>
+        <li>suivre les réponses reçues pour ne pas laisser une relance passer.</li>
+      </ul>
+      <p>
+        Il n’y a <strong>ni inscription, ni compte à créer, ni service ouvert au public</strong>.
+        Personne d’autre que son auteur ne s’y connecte.
+      </p>
+
+      <h2><span class="num">3.</span> Les accès Google demandés, et à quoi ils servent</h2>
+      <p>
+        L’application demande l’autorisation de son auteur pour agir sur son propre compte Google.
+        Voici ce que chaque accès permet et pourquoi il est nécessaire.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Accès</th>
+            <th>À quoi il sert</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gmail</td>
+            <td>
+              Envoyer les candidatures depuis la boîte de son auteur, et lire les réponses reçues
+              afin de suivre l’avancement de chaque démarche. Aucun courriel n’est transmis
+              ailleurs, et le contenu de la boîte n’est ni archivé ni analysé à d’autres fins.
+            </td>
+          </tr>
+          <tr>
+            <td>Google Drive</td>
+            <td>
+              Lire les documents de candidature — curriculum vitæ, lettres, pièces justificatives —
+              pour les joindre aux envois, et y enregistrer les versions produites. Les fichiers
+              restent dans le Drive de leur propriétaire et n’en sortent que comme pièce jointe
+              d’une candidature qu’il a décidé d’envoyer.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Ces autorisations sont révocables à tout moment, sans passer par l’application, depuis la
+        page
+        <a
+          href="https://myaccount.google.com/permissions"
+          target="_blank"
+          rel="noreferrer noopener"
+          >des accès aux applications tierces</a
+        >
+        du compte Google. L’application cesse alors immédiatement de fonctionner.
+      </p>
+
+      <h2><span class="num">4.</span> Usage limité des données issues des services Google</h2>
+      <p>
+        <strong>
+          L’usage que cette application fait des données reçues des interfaces de programmation de
+          Google respecte la
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noreferrer noopener"
+            >politique relative aux données utilisateur des services d’API Google</a
+          >, y compris ses exigences d’usage limité.
+        </strong>
+      </p>
+      <p>Concrètement, et sans réserve :</p>
+      <ul>
+        <li>
+          ces données ne servent qu’aux fonctions décrites plus haut, visibles pour l’utilisateur ;
+        </li>
+        <li>elles ne sont ni vendues, ni louées, ni transmises à un tiers ;</li>
+        <li>elles ne servent pas à de la publicité, ni à du profilage, ni à du ciblage ;</li>
+        <li>
+          elles ne servent pas à entraîner, affiner ou évaluer un modèle d’intelligence
+          artificielle ;
+        </li>
+        <li>
+          aucun être humain ne les lit, sauf l’utilisateur lui-même, ou si la loi l’exige, ou pour
+          corriger une panne que l’utilisateur a signalée.
+        </li>
+      </ul>
+
+      <h2><span class="num">5.</span> Les personnes contactées</h2>
+      <p>
+        Une candidature est adressée à quelqu’un. L’application traite donc aussi, en petite
+        quantité, des données concernant des <strong>recruteurs et des entreprises</strong> :
+        l’adresse de courriel professionnelle, le nom de l’entreprise, l’intitulé du poste, et les
+        échanges qui suivent.
+      </p>
+      <p>
+        Ces données proviennent d’offres d’emploi publiées, servent uniquement à adresser puis à
+        suivre une candidature, et ne sont utilisées pour aucune prospection commerciale. Une
+        personne contactée qui souhaite ne plus l’être, ou qui demande l’effacement de ses données,
+        obtient satisfaction à la simple demande, à l’adresse indiquée à la section 1.
+      </p>
+
+      <h2><span class="num">6.</span> Où les données sont traitées, et combien de temps</h2>
+      <p>
+        Le traitement est <strong>automatisé et personnel</strong>. Il s’appuie sur un outil
+        d’automatisation hébergé par son auteur, et sur un service d’intelligence artificielle pour
+        la rédaction des textes de candidature. Ces prestataires ne reçoivent que ce qui est
+        nécessaire à la tâche demandée.
+      </p>
+      <p>
+        Les documents de candidature restent dans le Drive de leur propriétaire. L’historique des
+        candidatures est conservé le temps de la recherche d’emploi et d’alternance, puis supprimé. Aucune copie
+        n’est conservée au-delà de ce qui sert à éviter un doublon ou à préparer une relance.
+      </p>
+
+      <h2><span class="num">7.</span> Vos droits</h2>
+      <p>
+        Toute personne concernée dispose d’un droit d’accès, de rectification, d’effacement, de
+        limitation, d’opposition et de portabilité sur ses données. Ces droits s’exercent par un
+        simple message à l’adresse de la section 1, et la réponse intervient sous trente jours.
+      </p>
+      <p>
+        En cas de désaccord persistant, la Commission nationale de l’informatique et des libertés
+        peut être saisie :
+        <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noreferrer noopener"
+          >cnil.fr</a
+        >.
+      </p>
+
+      <h2><span class="num">8.</span> Sécurité</h2>
+      <p>
+        Les échanges avec les services Google sont chiffrés. Les autorisations d’accès sont
+        conservées sous forme chiffrée et ne sont jamais écrites dans le code ni dans un document
+        partagé. Elles sont révoquées dès qu’elles ne servent plus.
+      </p>
+
+      <h2><span class="num">9.</span> Modifications</h2>
+      <p>
+        Cette page peut évoluer avec l’outil. La date de dernière mise à jour figure en haut. Un
+        changement d’accès demandé à Google serait reflété ici <em>avant</em> d’être demandé.
+      </p>
+
+      <footer>
+        Une question&nbsp;?
+        <!--
+          Le `+` est écrit `%2B` dans le href, et en clair dans le texte affiché.
+          Certains clients de messagerie anciens décodent un `+` d'URL en espace,
+          ce qui donnerait une adresse invalide au moment où quelqu'un veut
+          justement exercer ses droits.
+        --><a href="mailto:martin.dieude%2Bconfidentialite@gmail.com"
+          >martin.dieude+confidentialite@gmail.com</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
